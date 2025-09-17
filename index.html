@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BESPIN HOOPER TIER LIST</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234b6f44'/%3E%3Ctext x='16' y='21' font-size='14' text-anchor='middle' fill='%23fdf9f3' font-family='Montserrat,Arial,sans-serif'%3EBH%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>BESPIN HOOPER TIER LIST</h1>
+      <p class="tagline">
+        Build your personal ranking of hoopers and highlight who is on the rise or
+        taking a slide.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2 class="panel-title">Add a hooper</h2>
+        <form id="entry-form" class="entry-form">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="off" required />
+          </div>
+
+          <div class="form-field">
+            <label for="tier">Tier</label>
+            <select id="tier" name="tier">
+              <option value="S">S Tier</option>
+              <option value="A">A Tier</option>
+              <option value="B">B Tier</option>
+              <option value="C">C Tier</option>
+              <option value="D">D Tier</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">Trend</span>
+            <div class="trend-options">
+              <label class="trend-option">
+                <input type="radio" name="trend" value="up" checked />
+                <span class="trend-chip trend-up" aria-hidden="true">▲</span>
+                Rising
+              </label>
+              <label class="trend-option">
+                <input type="radio" name="trend" value="down" />
+                <span class="trend-chip trend-down" aria-hidden="true">▼</span>
+                Falling
+              </label>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="photo">Player photo</label>
+            <input id="photo" name="photo" type="file" accept="image/*" />
+            <p class="field-hint">Optional. Square images look best.</p>
+            <div class="photo-preview" id="photo-preview" hidden>
+              <img
+                id="photo-preview-image"
+                alt="Selected player preview"
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Add to tier list</button>
+        </form>
+      </section>
+
+      <section class="panel tiers">
+        <h2 class="panel-title">Tier board</h2>
+        <div class="tier-grid">
+          <div class="tier-column" data-tier="S">
+            <header class="tier-header tier-header--s">S Tier</header>
+            <div class="tier-list" aria-live="polite"></div>
+          </div>
+          <div class="tier-column" data-tier="A">
+            <header class="tier-header tier-header--a">A Tier</header>
+            <div class="tier-list" aria-live="polite"></div>
+          </div>
+          <div class="tier-column" data-tier="B">
+            <header class="tier-header tier-header--b">B Tier</header>
+            <div class="tier-list" aria-live="polite"></div>
+          </div>
+          <div class="tier-column" data-tier="C">
+            <header class="tier-header tier-header--c">C Tier</header>
+            <div class="tier-list" aria-live="polite"></div>
+          </div>
+          <div class="tier-column" data-tier="D">
+            <header class="tier-header tier-header--d">D Tier</header>
+            <div class="tier-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="tier-card-template">
+      <article class="tier-card" tabindex="0">
+        <div class="photo" role="presentation"></div>
+        <div class="card-body">
+          <div class="card-header">
+            <h3 class="card-name"></h3>
+            <div class="card-meta">
+              <span class="card-trend" aria-live="polite"></span>
+              <button
+                type="button"
+                class="card-remove"
+                title="Remove from tier list"
+                aria-label="Remove player from tier list"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
